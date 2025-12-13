@@ -181,8 +181,8 @@ function renderPaginationUI(page) {
   // 数字ボタン(現在のページ ±2ページ分)
   const start = Math.max(1, page-2)
   const end = Math.min(totalPages, page+2)
-  for(let p = start; p < end; p++) {
-    const btn = document.querySelector('button')
+  for(let p = start; p <= end; p++) {
+    const btn = document.createElement('button')
     btn.textContent=String(p)
     if(p===page) btn.disabled = true
     btn.addEventListener('click',()=> {
@@ -200,10 +200,6 @@ function renderPaginationUI(page) {
     currentPage = Math.min(totalPages, page+1)
     renderListWithPagination(currentPage)
   })
-  //現在ページの表示
-  const pageInfo = document.createElement('span')
-  pageInfo.textContent=`${page}/${totalCount}`
-  pagenationDiv.appendChild(pageInfo)
   pagenationDiv.appendChild(next)
 }
 
