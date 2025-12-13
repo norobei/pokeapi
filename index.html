@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<hポケモン図鑑アプリ="ja">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,5 +26,18 @@
     <div id="pokemonList" class="grid"></div>
     <div id="pagination" class="pagination"></div>
   </section>
+
+  <!-- タイプ検索 -->
+   <section id="typeSection">
+    <h3>タイプで絞り込み</h3>
+    <select id="typeSelect">
+      <option value="">タイプを選択</option>
+      <option value="fire">🔥ほのお</option>
+      <option value="water">🌊みず</option>
+      <option value="grass">🍃くさ</option>
+      <option value="electric">⚡でんき</option>
+    </select>
+    <div id="typeResult" class="grid" style="margin-top: 10px;"></div>
+   </section>
 </body>
 </html>

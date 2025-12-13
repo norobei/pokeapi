@@ -207,3 +207,31 @@ document.addEventListener('DOMContentLoaded',()=>{
   renderListWithPagination(1)
 })
 
+//タイプを検索(簡易版)
+const typeSelect = document.getElementById('typeSelect')
+const typeResultDiv = document.getElementById('typeResult')
+
+typeSelect.addEventListener('change',async ()=> {
+  const type = typeSelect.value
+  typeResultDiv.innerHTML=''
+  if(!type) return;
+  typeResultDiv.innerHtml = "読み込み中...";
+  console.log(type);
+  try {
+    const res = await fetch(`https://pokeapi.co/api/v2/type/${type}`)
+    if(!res.ok) throw new Error('タイプ取得に失敗しました。')
+    const data = await res.json()
+  // data.pokemonは{ pokemon; {name,uul},slot }の配列
+  console.log(data);
+  const list = data.pokemon.slice(0,24)
+  typeResultDiv.innerHTML=''
+  list.forEach((entry) => {
+    const div = document.createElement('div')
+    div.className='list-item'
+    div.textContent=entry.pokemon.name
+    typeResultDiv.appendChild(div)
+  })
+  } catch(e) {
+    typeResultDiv.innerHTML = `<p>✖${e.message}</p>`
+  }
+})
