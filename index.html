@@ -7,37 +7,48 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="pagination.css">
   <script src="script.js" defer></script>
+  <script src="battle.js" defer></script>
 </head>
 <body>
-  <h1>🔍ポケモン図鑑アプリ</h1>
-  <div class="search-box">
-    <input type="text" id="pokemonInput" placeholder="ポケモン名を入力(例:pikachu)">
-    <button id="searchBtn" type="button">検索</button>
+  <h1>ポケモンアプリ</h1>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="dex">図鑑アプリ</button>
+    <button class="tab-btn" data-tab="battle">対戦アプリ</button>
   </div>
-  <div id="result" class="card"></div>
+  <div id="tab-dex" class="tab-content active">
+    <h2>🔍ポケモン図鑑アプリ</h2>
+    <div class="search-box">
+      <input type="text" id="pokemonInput" placeholder="ポケモン名を入力(例:pikachu)">
+      <button id="searchBtn" type="button">検索</button>
+    </div>
+    <div id="result" class="card"></div>
+    <!-- お気に入りリスト表示エリア -->
+     <h3>お気に入りリスト</h3>
+     <ul id="favoriteList"></ul>
+    <!-- 一覧表示エリア (ページネーション用) -->
+    <section id="listSection">
+      <h3>ポケモン一覧</h3>
+      <div id="pokemonList" class="grid"></div>
+      <div id="pagination" class="pagination"></div>
+    </section>
+    <!-- タイプ検索 -->
+     <section id="typeSection">
+      <h3>タイプで絞り込み</h3>
+      <select id="typeSelect">
+        <option value="">タイプを選択</option>
+        <option value="fire">🔥ほのお</option>
+        <option value="water">🌊みず</option>
+        <option value="grass">🍃くさ</option>
+        <option value="electric">⚡でんき</option>
+      </select>
+      <div id="typeResult" class="grid" style="margin-top: 10px;"></div>
+     </section>
+  </div>
 
-  <!-- お気に入りリスト表示エリア -->
-   <h3>お気に入りリスト</h3>
-   <ul id="favoriteList"></ul>
-
-  <!-- 一覧表示エリア (ページネーション用) -->
-  <section id="listSection">
-    <h3>ポケモン一覧</h3>
-    <div id="pokemonList" class="grid"></div>
-    <div id="pagination" class="pagination"></div>
-  </section>
-
-  <!-- タイプ検索 -->
-   <section id="typeSection">
-    <h3>タイプで絞り込み</h3>
-    <select id="typeSelect">
-      <option value="">タイプを選択</option>
-      <option value="fire">🔥ほのお</option>
-      <option value="water">🌊みず</option>
-      <option value="grass">🍃くさ</option>
-      <option value="electric">⚡でんき</option>
-    </select>
-    <div id="typeResult" class="grid" style="margin-top: 10px;"></div>
-   </section>
+  <!-- 対戦アプリの画面 -->
+   <div id="tab-battle" class="tab-content">
+    <h2>対戦アプリ</h2>
+    <div id="battleArea">ここに対戦画面が入ります</div>
+   </div>
 </body>
 </html>
