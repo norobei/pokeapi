@@ -221,17 +221,30 @@ typeSelect.addEventListener('change',async ()=> {
     const res = await fetch(`https://pokeapi.co/api/v2/type/${type}`)
     if(!res.ok) throw new Error('タイプ取得に失敗しました。')
     const data = await res.json()
-  // data.pokemonは{ pokemon; {name,uul},slot }の配列
-  console.log(data);
-  const list = data.pokemon.slice(0,24)
+    const targets = data.pokemon.slice(0,12).map((entry)=>entry.pokemon.name)
+
+  //各ポケモンの詳細を並列で取得
+  const details = await Promise.all(
+    targets.map(async(name)=>{
+      const r = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`)
+      if(!r.ok) throw new Error(`詳細取得に失敗：${name}`)
+        return await r.json()
+    })
+  )
+
+  //カード壁画
   typeResultDiv.innerHTML=''
-  list.forEach((entry) => {
-    const div = document.createElement('div')
-    div.className='list-item'
-    div.textContent=entry.pokemon.name
-    typeResultDiv.appendChild(div)
+  details.forEach((p) => {
+    const card = document.createElement('div')
+    card.className='list-item'
+    card.innerHTML=`
+    <img src="${p.sprites?.front_default || '' }" alt="${p.name}" style="width: 72px; height: 72px; image-rendering: pixelated;" />
+    <div style="margin-top: 6px;">${p.name}<small>#${p.id}</small></div>
+    `
+    typeResultDiv.appendChild(card)
   })
   } catch(e) {
     typeResultDiv.innerHTML = `<p>✖${e.message}</p>`
+    console.error(e)
   }
 })
