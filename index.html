@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ポケモン図鑑アプリ</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="pagination.css">
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -14,5 +15,16 @@
     <button id="searchBtn" type="button">検索</button>
   </div>
   <div id="result" class="card"></div>
+
+  <!-- お気に入りリスト表示エリア -->
+   <h3>お気に入りリスト</h3>
+   <ul id="favoriteList"></ul>
+
+  <!-- 一覧表示エリア (ページネーション用) -->
+  <section id="listSection">
+    <h3>ポケモン一覧</h3>
+    <div id="pokemonList" class="grid"></div>
+    <div id="pagination" class="pagination"></div>
+  </section>
 </body>
 </html>

@@ -4,10 +4,13 @@ body {
   text-align: center;
   padding: 24px;
 }
+li {
+  list-style: none;
+}
 h1 {
   color: #333;
 }
-.serch-box {
+.search-box {
   margin: 16px 0 24px;
 }
 .search-box input {
@@ -29,9 +32,91 @@ h1 {
 .search-box button:hover {
   background: #fd3;
 }
+
+.card {
+  display: none;
+  min-width: 260px;
+  padding: 18px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2pxx 8px rgba(0,0,0,.12);
+}
 .card img {
   width: 120px;
 }
 .card p {
   margin: 6px 0 0; color: #555;
+}
+
+.poke-btn {
+  background: linear-gradient(180deg, red 50%, white 50%);
+  border: solid 2px #000;
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 22px;
+    background: white;
+    border: 2px solid black;
+    border-radius: 50%;
+  }
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  &.saved {
+    background: linear-gradient(180deg, lightgreen 50%,#fff 50%);
+  }
+}
+
+#favoriteList {
+  padding: 0;
+  margin: 12px 0;
+  .favorite-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    border: solid 2px #ddd;
+    border-radius: 8px;
+    img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      margin-right: 12px;
+    }
+    span {
+      flex-grow: 1;
+      font-weight: bold;
+      color: #333;
+    }
+    .remove-btn {
+      background: #ff4d4d;
+      border: none;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.2s;
+      &:hover {
+        background: #d93636;
+      }
+    }
+  }
+}
+.empty {
+  color: #777;
+  font-style: italic;
 }
