@@ -20,8 +20,8 @@ const player = {
   hp: 100,
   maxHp: 100,
   moves: [
-    {name:"たいあたり", power:10},
-    {name:"つるのムチ", power:15}
+    {name:"たいあたり", power:10, accuracy: 1.0, type: 'nomal'},
+    {name:"つるのムチ", power:15, accuracy: 0.9, type: 'grass'},
   ]
 }
 
@@ -30,8 +30,8 @@ const enemy = {
   hp: 100,
   maxHp: 100,
   moves:[
-    {name: "でんきショック", power: 1},
-    {name: "たいあたり", power: 10}
+    {name: "でんきショック", power: 1,accuracy: 0.95, type: 'electric'},
+    {name: "たいあたり", power: 10,accuracy: 1.0, type: 'nomal'},
   ]
 }
 
@@ -54,8 +54,7 @@ function attack(move) {
   updateUI()
   //勝敗判定
   if(enemy.hp===0) {
-    alert('勝利しました')
-    endBattle()
+    checkWinLose()
     return
   }
   
@@ -64,8 +63,19 @@ function attack(move) {
   player.hp -= enemyMove.power
   if(player.hp<0) player.hp=0
   updateUI()
+
   if(player.hp===0) {
-    alert('負けてしまいました')
+    checkWinLose()
+  }
+}
+
+//勝敗判定でゲームを終了
+function checkWinLose(){
+  if(enemy.hp===0) {
+    alert('勝利しました')
+    endBattle()
+  } else if(player.hp===0) {
+    alert('負けてしましました')
     endBattle()
   }
 }
@@ -100,3 +110,35 @@ document.querySelectorAll('.move-btn').forEach((btn, index)=>{
     attack(player.moves[index])
   })
 })
+
+//タイプ相性表
+const typeChart = {
+  grass:{electric: 1, grass: 0.5, nomal:1 },
+  electric:{grass: 1, electric: 0.5, nomal:1 },
+  nomal:{grass: 1,electric: 1, nomal:1 },
+}
+
+//ダメージ計算
+function calculateDamage(move,attackrType, defenderType) {
+  let damage = move.power
+
+  //命中率判定
+  if(Math.random()>move.accuracy) {
+    return {damage: 0, message: `${move.name}は外れた！`}
+  }
+  //急所判定
+  let critical = false
+  if(Math.random()<0.1) {
+    damage *= 2
+    critical = true
+  }
+  const multiplier = typeChart[move.type]?.[defenderType] || 1;
+  damage = Math.floor(damage * multiplier)
+
+  let message = `${move.neme}を繰り出した!`
+  if(critical) message += '急所にあたった！'
+  if(multiplier>1) message += '効果は抜群だ！'
+  if(multiplier<1) message += '効果はいまひとつのようだ。'
+
+  return {damage, message}
+}
