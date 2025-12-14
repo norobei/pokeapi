@@ -45,10 +45,29 @@
      </section>
   </div>
 
+
+
   <!-- 対戦アプリの画面 -->
    <div id="tab-battle" class="tab-content">
     <h2>対戦アプリ</h2>
-    <div id="battleArea">ここに対戦画面が入ります</div>
+    <div id="battleArea" class="battle-area">
+      <div class="pokemon enemy">
+        <h3>相手のポケモン</h3>
+        <div class="hp-bar"><div class="hp"></div></div>
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png" alt="enemy">
+      </div>
+      <div class="pokemon player">
+        <h3>自分のポケモン</h3>
+        <div class="hp-bar"><div class="hp"></div></div>
+        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/1.png" alt="player">
+      </div>
+    </div>
+
+    <!-- 技ボタン -->
+     <div class="battle-controls">
+      <button class="move-btn">わざ1</button>
+      <button class="move-btn">わざ2</button>
+     </div>
    </div>
 </body>
 </html>
