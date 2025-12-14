@@ -213,3 +213,22 @@ h1 {
     }
   }
 }
+
+/* リセットボタン */
+.battle-reset {
+  text-align: center;
+  margin-top: 20px;
+  #resetBtn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #28a745;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .2s ease;
+    &:hover {
+      background: #218838;
+    }
+  }
+}

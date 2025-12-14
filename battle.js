@@ -38,7 +38,7 @@ const enemy = {
 //ステータスをUIに反映する関数
 function updateUI(){
   document.querySelector('.player h3').textContent = player.name
-  document.querySelector('.player .hp').computedStyleMap.width = (player.hp/player.maxHp) * 100 + "%"
+  document.querySelector('.player .hp').style.width = (player.hp/player.maxHp) * 100 + "%"
 
   //敵
   document.querySelector('.enemy h3').textContent = enemy.name
@@ -47,3 +47,56 @@ function updateUI(){
 
 //初期表示
 updateUI()
+
+function attack(move) {
+  enemy.hp -= move.power
+  if(enemy.hp < 0) enemy.hp = 0
+  updateUI()
+  //勝敗判定
+  if(enemy.hp===0) {
+    alert('勝利しました')
+    endBattle()
+    return
+  }
+  
+  //敵の反撃
+  const enemyMove = enemy.moves[Math.floor(Math.random()*enemy.moves.length)]
+  player.hp -= enemyMove.power
+  if(player.hp<0) player.hp=0
+  updateUI()
+  if(player.hp===0) {
+    alert('負けてしまいました')
+    endBattle()
+  }
+}
+
+//バトル終了時の処理
+function endBattle(){
+  document.querySelectorAll('.move-btn').forEach((btn)=>{
+    btn.disabed=true
+  })
+
+  document.getElementById('resetBtn').style.display='inline-block'
+}
+
+//リセット処理
+function resetBattle(){
+  //HPを全回復
+  player.hp=player.maxHp
+  enemy.hp=enemy.maxHp
+  updateUI()
+  document.querySelectorAll('.move-btn').forEach((btn)=>{
+    btn.disabed=false
+  })
+  document.getElementById('resetBtn').style.display='none'
+}
+
+document.getElementById('resetBtn').addEventListener('click',resetBattle)
+
+//技ボタンにイベントを設定
+document.querySelectorAll('.move-btn').forEach((btn, index)=>{
+  btn.textContent=player.moves[index].name
+  btn.addEventListener('click',()=>{
+    attack(player.moves[index])
+  })
+})
