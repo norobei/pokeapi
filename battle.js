@@ -48,25 +48,30 @@ function updateUI(){
 //初期表示
 updateUI()
 
-function attack(move) {
-  enemy.hp -= move.power
-  if(enemy.hp < 0) enemy.hp = 0
-  updateUI()
-  //勝敗判定
-  if(enemy.hp===0) {
-    checkWinLose()
-    return
-  }
-  
-  //敵の反撃
-  const enemyMove = enemy.moves[Math.floor(Math.random()*enemy.moves.length)]
-  player.hp -= enemyMove.power
-  if(player.hp<0) player.hp=0
+function attack(move, attaker, defender, defenderType, hpId, barId) {
+  const {damage,message} = calculateDamage(move,attaker.type,defenderType)
+  defender.hp -= damage
+  if(defender.hp<0) defender.hp=0
   updateUI()
 
-  if(player.hp===0) {
+  //攻撃メッセージを表示(仮にalert)
+  alert(message)
+  //勝敗判定
+  if(defender.hp===0) {
     checkWinLose()
   }
+}
+
+function playerAttack(move) {
+  attack(move,player,enemy,"electric","enemyHp","enemyHpBar")
+  if(enemy.hp>0) {
+    setTimeout(enemyAttack,800)
+  }
+}
+
+function enemyAttack(){
+  const enemyMove = enemy.moves[Math.floor(Math.random()*enemy.moves.length)]
+  attack(enemyMove, enemy,player,"grass","playerHp","playerHpBar")
 }
 
 //勝敗判定でゲームを終了
@@ -107,7 +112,7 @@ document.getElementById('resetBtn').addEventListener('click',resetBattle)
 document.querySelectorAll('.move-btn').forEach((btn, index)=>{
   btn.textContent=player.moves[index].name
   btn.addEventListener('click',()=>{
-    attack(player.moves[index])
+    playerAttack(player.moves[index])
   })
 })
 
@@ -119,7 +124,7 @@ const typeChart = {
 }
 
 //ダメージ計算
-function calculateDamage(move,attackrType, defenderType) {
+function calculateDamage(move,attackerType, defenderType) {
   let damage = move.power
 
   //命中率判定
@@ -135,7 +140,7 @@ function calculateDamage(move,attackrType, defenderType) {
   const multiplier = typeChart[move.type]?.[defenderType] || 1;
   damage = Math.floor(damage * multiplier)
 
-  let message = `${move.neme}を繰り出した!`
+  let message = `${move.name}を繰り出した!`
   if(critical) message += '急所にあたった！'
   if(multiplier>1) message += '効果は抜群だ！'
   if(multiplier<1) message += '効果はいまひとつのようだ。'
